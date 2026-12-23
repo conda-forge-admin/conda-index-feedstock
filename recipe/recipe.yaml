@@ -1,16 +1,16 @@
 schema_version: 1
 
 context:
-  name: conda-index
   version: "26.12.0"
+  sha256: 1d1fbd328178b60a930b72a43f56cf39975cfd5cf8a606563d9d6d43247cded8
 
 package:
-  name: ${{ name|lower }}
+  name: conda-index
   version: ${{ version }}
 
 source:
-  url: https://github.com/conda/${{ name }}/archive/refs/tags/${{ version }}.tar.gz
-  sha256: 9bde6c77622e28725c8c5cba709bf08b1767cd7effab61975374bd202d85be03
+  url: https://github.com/conda/conda-index/releases/download/${{ version }}/conda_index-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
 
 build:
   number: 0
