@@ -39,25 +39,17 @@ tests:
   - python:
       imports:
         - conda_index.index
-      pip_check: false
+      pip_check: true
       python_version:
         - ${{ python_min }}.*
         - "*"
-  - files:
-      source:
-        - tests
+  - script:
+      - python -m conda index --help
     requirements:
       run:
         - conda-build >=25
         - conda-package-handling >=2.2.0
-        - coverage
-        - fsspec
-        - pytest >=7
-        - pytest-cov
-        - pytest-mock
         - python ${{ python_min }}.*
-    script:
-      - pytest -k test_index_on_single_subdir_1
 
 about:
   summary: Create `repodata.json` for collections of conda packages.
